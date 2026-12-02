@@ -1,45 +1,42 @@
 class Solution {
 public:
-    ListNode* swapPairs(ListNode* head) 
+
+    ListNode* solve(ListNode* head,int k)
     {
-        if(head==NULL)return NULL;
-        if(head->next==NULL)return head;
-        ListNode* a=new ListNode(10);
-        ListNode* aa=a;
-        ListNode* b=new ListNode(10);
-        ListNode* bb=b;
+        int len=0;
         ListNode* temp=head;
         while(temp)
         {
-            a->next=temp;
-            a=a->next;
-            temp=temp->next;
-            if(temp==NULL)break;
-            b->next=temp;
-            b=b->next;
+            len++;
             temp=temp->next;
         }
-        a->next=NULL;
-        b->next=NULL;
+        if(len<k || head==NULL)return head;
 
-        aa=aa->next;
-        bb=bb->next;
-        temp=bb;
-        ListNode* t=bb;
-        while(bb)
+        ListNode* dummy=new ListNode(0);
+        dummy->next=head;
+
+        ListNode* prev=dummy;
+        ListNode* cur=dummy;
+        ListNode* Next=dummy;
+        while(len>=k)
         {
-            
-            bb=bb->next;
-            temp->next=aa;
-            temp=temp->next;
-            if(bb==NULL)break;
-            aa=aa->next;
-            temp->next=bb;
-            temp=temp->next;
+            cur=prev->next;
+            Next=cur->next;
+            for(int i=1;i<k;i++)
+            {
+                cur->next=Next->next;
+                Next->next=prev->next;
+                prev->next=Next;
+                Next=cur->next;
+            }
+            prev=cur;
+            len=len-k;
         }
-        return t;
-
-        
+        return dummy->next;
+    } 
+    ListNode* swapPairs(ListNode* head) 
+    {
+        return solve(head,2);
     }
 };
 
