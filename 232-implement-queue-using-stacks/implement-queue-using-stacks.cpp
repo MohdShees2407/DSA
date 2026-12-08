@@ -8,48 +8,37 @@ public:
     
     void push(int x) 
     {
-        s1.push(x);
-    }
-    
-    int pop() 
-    {
-        while(s1.size()>0)
+        if(s1.size()==0)
+        {
+            s1.push(x);
+            return;
+        }
+        else
+        {
+            while(s1.size()>0)
         {
             s2.push(s1.top());
             s1.pop();
         }
-        int x=s2.top();
-        s2.pop();
+        s2.push(x);
         while(s2.size()>0)
         {
             s1.push(s2.top());
             s2.pop();
         }
+        }
+    }
+    
+    int pop() 
+    {
+        int x=s1.top();
+        s1.pop();
         return x;
     }
     
     int peek() 
     {
-        // while(s1.size()>0)
-        // {
-        //     s2.push(s1.top());
-        //     s1.pop();
-        // }
-        // int x=pop();
-        // s2.push(x);
-        // return x;
-        while(s1.size()>0)
-        {
-            s2.push(s1.top());
-            s1.pop();
-        }
-        int x=s2.top();
-        // s2.pop();
-        while(s2.size()>0)
-        {
-            s1.push(s2.top());
-            s2.pop();
-        }
+        int x=s1.top();
         return x;
     }
     
