@@ -14,9 +14,9 @@ public:
         while(q.size()>0)
         {
             int j=q.front();
-            q.pop();
             ans[j]=deck[i];
             i++;
+            q.pop();
             q.push(q.front());
             q.pop();
         }
