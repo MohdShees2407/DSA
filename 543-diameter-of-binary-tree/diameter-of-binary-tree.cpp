@@ -12,20 +12,24 @@
 
 class Solution {
 public:
-    int height(TreeNode* root)
+    int level(TreeNode* root)
     {
         if(root==NULL) return 0;
-        return 1+max(height(root->left),height(root->right));
+        return 1+max(level(root->left),level(root->right));
     }
-    int solve(TreeNode* root)
+    void solve(TreeNode* root,int& maxDia)
     {
-        if(root==NULL)return 0;
-        int s=1+height(root->left)+height(root->right);
-
-        return max(s,max(solve(root->left),solve(root->right)));
+        if(root==NULL)return;
+        int mx=level(root->left)+level(root->right);
+        maxDia=max(mx,maxDia);
+        solve(root->left,maxDia);
+        solve(root->right,maxDia);
     }
-    int diameterOfBinaryTree(TreeNode* root) {
-        return solve(root)-1;
+    int diameterOfBinaryTree(TreeNode* root) 
+    {
+        int maxDia=0;
+        solve(root,maxDia);
+        return maxDia;
     }
 };
 
